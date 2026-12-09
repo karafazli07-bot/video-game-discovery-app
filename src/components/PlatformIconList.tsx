@@ -32,7 +32,7 @@ const PlatformIconList = ({ platforms }: PlatformIconListProps) => {
   return (
     <HStack marginY={1}>
       {platforms.map((platform) => (
-        <Icon as={iconMMap[platform.slug]} color="gray.500" />
+        <Icon key={platform.id} as={iconMMap[platform.slug]} color="gray.500" />
       ))}
     </HStack>
   );

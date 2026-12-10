@@ -16,11 +16,11 @@ interface Props {
 }
 
 const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
-  const { data, isLoading, Error } = useGenres();
+  const { data, isLoading, error } = useGenres();
 
   if (isLoading) return <Spinner />;
 
-  if (Error) return null;
+  if (error) return null;
 
   return (
     <List>

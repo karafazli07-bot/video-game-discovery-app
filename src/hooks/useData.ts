@@ -10,7 +10,7 @@ interface FetchResponse<T> {
 const useData = <T>(endpoint: string, requestConfig?: AxiosRequestConfig, deps?: any[]) => {
     
         const [data, setData] = useState<T[]>([]);
-        const [Error, setError] = useState(null);   
+        const [error, setError] = useState<string | null>(null);
         const [isLoading, setIsLoading] = useState(false);
       
         useEffect(() => {
@@ -30,7 +30,7 @@ const useData = <T>(endpoint: string, requestConfig?: AxiosRequestConfig, deps?:
             return () => controller.abort();
         }, [...deps || []]);
     
-        return { data, Error, isLoading };
+        return { data, error, isLoading };
 }
 
 export default useData
